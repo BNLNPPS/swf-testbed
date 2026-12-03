@@ -91,7 +91,8 @@ their peer repositories since the v47 notes.
   read as their working groups. The physics analysis coordinators and operations set priority and a
   request's issue, what needs settling before it goes ahead, shown as a red label until cleared. Neither
   the issue nor a review gates anything. A convener role, granted on the User admin page, records an
-  informational review of its groups' requests made on the form. Both Request list entries in the menu open the request
+  informational review of its groups' requests made on the form; a working group's form request without a
+  convener's approval carries an amber warning in the list, which prevents nothing. Both Request list entries in the menu open the request
   list.
 
 ### Accounting and task monitoring (swf-monitor, swf-epicprod)
