@@ -83,7 +83,8 @@ their peer repositories since the v47 notes.
   with its working groups, required information (a request lacking any carries a red Missing label),
   priority, possible duplicates and conveners' reviews. The physics analysis coordinators and operations
   set priority and a request's issue, what needs settling before it goes ahead, shown as a red label
-  until cleared, with a filter for requests with an issue; neither the issue nor a review gates anything. A
+  until cleared; an In red button at the top shows only the requests with a red label and counts them.
+  Neither the issue nor a review gates anything. A
   convener role, granted on the User admin page, records an informational review of its groups' requests.
   Both Request list entries in the menu open the request list.
 
