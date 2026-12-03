@@ -80,10 +80,9 @@ their peer repositories since the v47 notes.
 - A production request naming a PWG gives its generator version, input files and configuration repository
   with tag or commit, and may name several PWGs; the background choice offers only overlays made for the
   request's beams, with the sources each mixes. The request list (`/pcs/requests/`) is laid out for the
-  physics coordinators. At the top, side by side, Requests buttons select old form, new form, new form
-  awaiting review, new form with no PWG, new form with review, and every request with an open issue;
-  Status of new form entries counts those missing required information, with no priority, not yet
-  reviewed by a convener, and the possible duplicates. The filter rows are Group, Production (complete,
+  physics coordinators. At the top, side by side, Requests selects the old form or the new form, and
+  Status each state once: missing information, open issue, no priority, awaiting review, with review,
+  no PWG (no review asked) and possible duplicates, counted within the form chosen. The filter rows are Group, Production (complete,
   below target, not started) and Priority. Every count is
   a filter, taken within the other filters in force, so a working group's choice gives that group's. Each
   request shows its working groups, what needs attention (a red Missing label naming what a form request
