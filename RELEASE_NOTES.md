@@ -82,7 +82,8 @@ their peer repositories since the v47 notes.
   request's beams, with the sources each mixes. The request list (`/pcs/requests/`) is laid out for the
   physics coordinators. At the top, Needs action counts the requests missing required information, with
   an open issue, with no priority, a working group's form request not yet reviewed by a convener, and the possible duplicates; the filter
-  rows are Group, Completeness (complete, below target, not started), Priority and Source. Every count is
+  rows are Group, Completeness (complete, below target, not started), Priority and Source (old form, new
+  form, new form awaiting review, new form with no PWG, new form with review). Every count is
   a filter, taken within the other filters in force, so a working group's choice gives that group's. Each
   request shows its working groups, what needs attention (a red Missing label naming what a form request
   lacks, and its issue), priority, events requested, events delivered against the campaign target with a
