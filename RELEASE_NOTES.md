@@ -81,7 +81,7 @@ their peer repositories since the v47 notes.
   with tag or commit, and may name several PWGs; the background choice offers only overlays made for the
   request's beams, with the sources each mixes. The request list (`/pcs/requests/`) is laid out for the
   physics coordinators. At the top, Needs action counts the requests missing required information, with
-  an open issue, with no priority, not yet reviewed by a convener, and the possible duplicates; the filter
+  an open issue, with no priority, a working group's form request not yet reviewed by a convener, and the possible duplicates; the filter
   rows are Group, Completeness (complete, below target, not started), Priority and Source. Every count is
   a filter, taken within the other filters in force, so a working group's choice gives that group's. Each
   request shows its working groups, what needs attention (a red Missing label naming what a form request
@@ -90,7 +90,7 @@ their peer repositories since the v47 notes.
   read as their working groups. The physics analysis coordinators and operations set priority and a
   request's issue, what needs settling before it goes ahead, shown as a red label until cleared. Neither
   the issue nor a review gates anything. A convener role, granted on the User admin page, records an
-  informational review of its groups' requests. Both Request list entries in the menu open the request
+  informational review of its groups' requests made on the form. Both Request list entries in the menu open the request
   list.
 
 ### Accounting and task monitoring (swf-monitor, swf-epicprod)
