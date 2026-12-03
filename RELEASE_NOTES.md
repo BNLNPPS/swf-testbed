@@ -81,9 +81,9 @@ their peer repositories since the v47 notes.
   with tag or commit, and may name several PWGs; the background choice offers only overlays made for the
   request's beams, with the sources each mixes. The request list (`/pcs/requests/`) is laid out for the
   physics coordinators. At the top, Needs action counts the requests missing required information, with
-  an open issue, with no priority, awaiting a convener's review, and the possible duplicates; Production
-  by priority counts the requests at each priority in each production state. Every count is a filter,
-  taken within the other filters in force, so a working group's choice gives that group's summary. Each
+  an open issue, with no priority, awaiting a convener's review, and the possible duplicates; the filter
+  rows are Group, Completeness (complete, below target, not started), Priority and Source. Every count is
+  a filter, taken within the other filters in force, so a working group's choice gives that group's. Each
   request shows its working groups, what needs attention (a red Missing label naming what a form request
   lacks, and its issue), priority, events requested, events delivered against the campaign target with a
   link to the files counted, and the physics of its configuration. The campaign sheet's group codes are
