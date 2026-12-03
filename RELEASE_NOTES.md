@@ -79,14 +79,19 @@ their peer repositories since the v47 notes.
   campaign reconcile; a trial of the sample, which writes under its trial root, owns none.
 - A production request naming a PWG gives its generator version, input files and configuration repository
   with tag or commit, and may name several PWGs; the background choice offers only overlays made for the
-  request's beams, with the sources each mixes. The request list (`/pcs/requests/`) shows every request
-  with its working groups, required information (a request lacking any carries a red Missing label),
-  priority, possible duplicates and conveners' reviews. The physics analysis coordinators and operations
-  set priority and a request's issue, what needs settling before it goes ahead, shown as a red label
-  until cleared; an In red button at the top shows only the requests with a red label and counts them.
-  Neither the issue nor a review gates anything. A
-  convener role, granted on the User admin page, records an informational review of its groups' requests.
-  Both Request list entries in the menu open the request list.
+  request's beams, with the sources each mixes. The request list (`/pcs/requests/`) is laid out for the
+  physics coordinators. At the top, Needs action counts the requests missing required information, with
+  an open issue, with no priority, awaiting a convener's review, and the possible duplicates; Production
+  by priority counts the requests at each priority in each production state. Every count is a filter,
+  taken within the other filters in force, so a working group's choice gives that group's summary. Each
+  request shows its working groups, what needs attention (a red Missing label naming what a form request
+  lacks, and its issue), priority, events requested, events delivered against the campaign target with a
+  link to the files counted, and the physics of its configuration. The campaign sheet's group codes are
+  read as their working groups. The physics analysis coordinators and operations set priority and a
+  request's issue, what needs settling before it goes ahead, shown as a red label until cleared. Neither
+  the issue nor a review gates anything. A convener role, granted on the User admin page, records an
+  informational review of its groups' requests. Both Request list entries in the menu open the request
+  list.
 
 ### Accounting and task monitoring (swf-monitor, swf-epicprod)
 
