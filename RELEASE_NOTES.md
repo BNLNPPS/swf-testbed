@@ -80,7 +80,10 @@ their peer repositories since the v47 notes.
 - A production request naming a PWG gives its generator version, input files and configuration repository
   with tag or commit, and may name several PWGs; the background choice offers only overlays made for the
   request's beams, with the sources each mixes. The request list (`/pcs/requests/`) shows every request
-  with its working groups, required information, priority, possible duplicates and conveners' reviews. A
+  with its working groups, required information (a request lacking any carries a red Missing label),
+  priority, possible duplicates and conveners' reviews. The physics analysis coordinators and operations
+  set priority and a request's issue, what needs settling before it goes ahead, shown as a red label
+  until cleared, with a filter for requests with an issue; neither the issue nor a review gates anything. A
   convener role, granted on the User admin page, records an informational review of its groups' requests.
   Both Request list entries in the menu open the request list.
 
