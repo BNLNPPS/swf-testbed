@@ -81,7 +81,7 @@ their peer repositories since the v47 notes.
   with tag or commit, and may name several PWGs; the background choice offers only overlays made for the
   request's beams, with the sources each mixes. The request list (`/pcs/requests/`) is laid out for the
   physics coordinators. At the top, side by side, Requests buttons select old form, new form, new form
-  awaiting review, new form with no PWG and new form with review, and Status buttons count the requests
+  awaiting review, new form with no PWG and new form with review, and Status of new form entries counts those
   missing required information, with an open issue, with no priority, a working group's form request
   not yet reviewed by a convener, and the possible duplicates. The filter rows are Group, Completeness
   (complete, below target, not started) and Priority. Every count is
