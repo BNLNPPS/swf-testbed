@@ -6,15 +6,16 @@ v48 covers the 10 days since v47 (2026-11-24). Event Service canaries and trials
 Event Service shape, and any task over registered EVGEN input qualifies for Event Service at Perlmutter
 and Google. EVGEN jobs copy their own events to local disk before any work. An Event Service job no longer
 starts a close it cannot finish before its deadline, Perlmutter's batch pilot waits for a job's last
-closes, and the events already registered twice in eight Event Service datasets are removed. An Event
+closes, and the events already registered twice in eight Event Service datasets are removed. The OSG
+harvester ends the pilots it has killed once the batch system has forgotten them. An Event
 Service job's CPU use is measured from the harness record on Site compute usage and in the daily
 assessment. A delivered count in a status grid opens the datasets and files behind it, Find data links
 each configuration to its cell, the delivery record counts a row by its latest try, and the nightly
 delivery rebuild takes 11 minutes in place of an hour. A segfault finding can be delegated to a person or
 a working group, and the production request form and list follow the physics coordinators' feedback:
 requests can be revised and deleted on the form. swf-testbed and swf-common-lib carry no changes of their own. Contributor work is
-credited below. These notes cover the coordinated baseline repositories and the relevant `main` work in
-their peer repositories since the v47 notes.
+credited below. These notes cover the coordinated baseline repositories, the relevant `main` work in
+their peer repositories and the PanDA service changes recorded in distcomp-services since the v47 notes.
 
 ### Event Service canaries, trials and eligibility (swf-epicprod, swf-monitor, site-canary)
 
@@ -181,6 +182,22 @@ their peer repositories since the v47 notes.
 - A SysConfig setting's first-read seed no longer posts to epicprod-live.
 - EPICPROD_RETRIES states the memory-retry limits: above a queue's maxrss a raised limit includes the
   pilots' memory request, or the work is moved.
+
+### PanDA services (distcomp-services)
+
+- The OSG harvester (osgsub01) ends as cancelled a pilot it has killed once the scheduler no longer knows
+  it: the monitor reads the kill order from Harvester's database. The 4 November change read it from the
+  FIFO's stored copy of the worker, which never carries it, so pilots killed after 48 hours of queuing
+  stayed counted against the queue's limits while the sweeper repeated the kill; 431 of them were ended
+  on 4 December. Installed 4 December; upstream as HSF/harvester#327, since the 4 November change merged
+  with #321.
+- The PanDA server leaves a fine-grained Event Service range that a job reports fatal with that job, so a
+  range that fails every time no longer costs its input file an attempt at each job end (task 42271;
+  local patch installed 3 December, its upstream branch prepared). The payload and pilot that report such
+  a range are under canary.
+- The Harvester instances on pandaharvester01 (GREX and JLab) and the Perlmutter launcher carry the pilot
+  runtimes above: the write-protocol upload, the linked-credential bind, and the wait after "No more
+  events".
 
 ### Documentation (epic-wfms-docs)
 
