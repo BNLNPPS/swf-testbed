@@ -1,5 +1,244 @@
 # Release Notes
 
+## v48 (2026-12-04)
+
+v48 covers the 10 days since v47 (2026-11-24). The production request form and request list are reworked
+with the physics analysis coordinators: complete working-group requests, a list laid out for the
+coordinators with every state a filter, priorities, targets and issues set by the coordinators and
+operations, a convener review that warns without gating, and requests revised or deleted on the form.
+Event Service canaries and trials run in the production
+Event Service shape, and any task over registered EVGEN input qualifies for Event Service at Perlmutter
+and Google. EVGEN jobs copy their own events to local disk before any work. An Event Service job no longer
+starts a close it cannot finish before its deadline, Perlmutter's batch pilot waits for a job's last
+closes, and the events already registered twice in eight Event Service datasets are removed. The OSG
+harvester ends the pilots it has killed once the batch system has forgotten them. An Event
+Service job's CPU use is measured from the harness record on Site compute usage and in the daily
+assessment. A delivered count in a status grid opens the datasets and files behind it, Find data links
+each configuration to its cell, the delivery record counts a row by its latest try, and the nightly
+delivery rebuild takes 11 minutes in place of an hour. A segfault finding can be delegated to a person or
+a working group. swf-testbed and swf-common-lib carry no changes of their own. Contributor work is
+credited below. These notes cover the coordinated baseline repositories, the relevant `main` work in
+their peer repositories and the PanDA service changes recorded in distcomp-services since the v47 notes.
+
+### Production requests (swf-epicprod, swf-monitor)
+
+- The production request form and the request list are reworked over the cycle with the physics analysis
+  coordinators (Charlotte Van Hulse and colleagues), from their trials of each change and their feedback.
+  The list warns and does not prevent: a missing field, an open issue or a missing convener review is
+  shown on the request and gates nothing.
+- A request naming a working group gives its generator version, input files and configuration repository
+  with tag or commit, and may name several working groups; the background choice offers only overlays
+  made for the request's beams, with the sources each mixes.
+- A request is revised on the request form, filled in from the request, by its submitter, the physics
+  analysis coordinators or operations; saving keeps each changed field's earlier value in the request's
+  revision history. The same people can delete a request that no production task names, after a
+  confirmation.
+- The request list (`/pcs/requests/`, both Request list entries in the menu) is laid out for the physics
+  coordinators. At the top, side by side, Requests chooses old form, new form or all, the choice filled,
+  and Status gives the choice's full state in four rows: production (complete, below target, not
+  started), priority, needs attention (missing information, open issue, possible duplicates) and convener
+  review (awaiting, with review, no working group). A Group row filters by group. Every count is a filter,
+  taken within the other filters in force, so a working group's choice gives that group's. The list opens
+  without completed requests, which a Show completed requests toggle brings back.
+- Each request shows its working groups, what needs attention (a red Missing label naming what a form
+  request lacks, and its issue), priority, events requested, events delivered against the campaign target
+  with a link to the files counted, and the physics of its configuration. A generator version given in a
+  request's generator text is read as given, and the campaign sheet's group codes as their working groups.
+- The physics analysis coordinators and operations set a request's priority, its target events on the
+  campaign plan, and its issue, what needs settling before it goes ahead, shown as a red label until
+  cleared; approving and undoing a campaign-plan AI proposal, which sets a target and a priority, take
+  the same role.
+- A convener role, granted on the User admin page, records an informational review of its groups' form
+  requests. A working group's form request without a convener's approval carries an amber warning in the
+  list; a request naming several working groups needs one approval, from a convener of any of them.
+
+### Event Service canaries, trials and eligibility (swf-epicprod, swf-monitor, site-canary)
+
+- A queue's scheduled payload canary can be an Event Service job over a set number of a feeder's
+  gun-sample events in the queue's production shape (probe block `es_events`). Its verdict is read from
+  the harness summary and PanDA's credited events: harness exit, units, every close registered, events
+  closed and credited against those offered, and the closes' files in the catalog. A whole-node queue's
+  payload canary runs once a day; on NERSC_Perlmutter_epic_es it is one job of 80,000 events on a
+  26.07.3 task, about ten minutes. `canary-probe-config.py` sets or disables a queue's scheduled canary
+  from a session.
+- A trial of an Event Service task runs as Event Service: one job in the task's own shape over its own
+  input at the trial's event count, its RECO registered under the trial root with the trial lifetime. A
+  trial of a production sample carries the sample's record. `mark-test-sample.py` records a
+  production-sample edition as a test and takes it out of the campaign; `did-lifetime.py` sets or, with
+  `--clear`, removes a JLab Rucio DID's lifetime, which is a deletion and is set only on explicit approval.
+- A task whose registered EVGEN input was set on the compose page or through the API qualifies for
+  Perlmutter and Google Event Service as a registered-sample intake's task does.
+- Submission admission takes Perlmutter's and npps0's readings afresh, so a submission after a quiet
+  interval is not refused on a stale reading. The Event Service spec builder matches a task's per-file
+  event counts to its input files by name. The NERSC input check lists the staging directory once instead
+  of calling the API per file, which had held the pressure front's cycles past their limit on 29 November.
+
+### Event Service duplicates (swf-epicprod)
+
+- An Event Service job no longer starts a close it cannot finish before its deadline: a close needs the
+  time of the job's slowest close that stood, a quarter more and a minute, and the units still waiting go
+  back to PanDA unreported for a later job (payload 0.25.44; on by default in 0.25.45 for Event Service
+  tasks submitted from 3 December, 16:11 ET; `EPICPROD_SWITCH_ES_CLOSE_BUDGET=0` turns it off). A close the
+  pilot stopped while it registered had left its events registered and their ranges returned, so a later
+  job registered them again (28,600 events in task 42271).
+- Perlmutter's batch pilot keeps its range exchange open after "No more events" while the payload runs,
+  within the harness's deadline, in place of 30 minutes (Perlmutter jobs from 3 December, 14:46 ET). A
+  job's last closes, still reconstructing and merging past that, had registered without being reported
+  (104,270 of task 42271's 132,870 duplicated events).
+- `es-duplicate-check.py` reports, from each job's harness record, PanDA's credit and the output dataset
+  at JLab Rucio, the events registered more than once, the jobs that share them and each copy's status.
+  `es-dedup.py plan-task` makes the cleanup decision for a task over several input files, PanDA's credit
+  choosing the copy that stands; `detach` removes whole duplicates with the production account's
+  PanDA-issued token; `fetch` and `home` rewrite a partly duplicated file at its own storage through token
+  doors, BNL-XRD's included, and register the copy in place before the original is detached;
+  `es-dedup-rewrite.sh` runs a decision's rewrites only when its dry run matches the decision. Task 42271's
+  132,870 duplicated events (34 files detached, one rewritten) and 121,789 in seven older Event Service
+  datasets are removed.
+
+### EVGEN input and the pilot (swf-epicprod, site-canary)
+
+- An EVGEN job copies its own events from the JLab door into a HepMC3 file on the job's disk before any
+  work, each event checked against the source, in up to three attempts; three failures exit 89 with
+  nothing started (payload 0.25.42, on by default from 0.25.43 for tasks submitted from 1 December). A
+  streamed read that failed minutes into a job had left npsim to crash on the unread tree (finding f-20:
+  2,309 crashes, nearly all on SU-ITS hosts). `EPICPROD_SWITCH_INPUT_COPY=0` streams as before.
+- The EVGEN range check hashes each distinct generator entry once, so Event Service units over a source
+  whose run information names a generator no longer fail (payload 0.25.41; Perlmutter task 42226).
+- The direct pilot uploads every file by the storage's best protocol with a write priority above zero, so
+  a pilot-uploaded output (prun `-o`) on GREX or JLab registers in PanDA. site-canary's
+  `spec-output.json` probe exercises the pilot's upload and its registration.
+- In a nested launch the direct pilot also binds the directory a linked credential resolves to, so at JLab,
+  where the proxy is a link to the batch job's copy, a job in an image other than the pilot's own finds the
+  pilot's proxy. Every job of task 42319 (26.07.4 on a 26.07.3 pilot) had failed registration with exit
+  78; tasks 42321 and 42322 verify the fix. `harvester-kill-workers-before.py` kills a queue's Harvester
+  workers submitted before a given time through Harvester's own kill, so a superseded template's pilots go
+  and the live template's stay.
+
+### Delivery record and status grids (swf-epicprod)
+
+- A row delivered by more than one try counts by the latest try's copy; two copies in one try are settled
+  by registration. A copy registered on the build day, a copy at an unmapped location and an unmeasured
+  copy behind a measured one do not displace the copy already counted. `check_try_duplicates.py` follows
+  the same try order.
+- A delivered count in a status grid cell opens the datasets and files behind it: the copies left out and
+  why, the EVGEN input of the tasks behind the count, and CSV and root:// address lists (the addresses for
+  signed-in readers). The nightly rebuild writes the store behind the page, the delivery basis.
+- The nightly rebuild takes each known file's registration time and size from the previous basis and reads
+  Rucio only for new files, four requests at a time: 11 minutes in place of 58, against the agent's
+  60-minute limit.
+- A background-mixed task, whose outputs carry a path prefix, is keyed by row with its prefix in the
+  residual rerun, the delivery record and the try-duplicate check, so its residual can be rerun and a row
+  delivered by two attempts counts once.
+- Status grids leave production samples out by their record rather than a name rule, leave out paths under
+  a production sample's prefix, and join sibling families under one generator version into one grid.
+- On the Find data page each produced dataset's row and each configuration Jev ranks link the
+  configuration's status-grid cell, outlined (`pc=` on the grids page), and, where events are delivered,
+  the delivery basis with its root:// list. A cell is outlined only on the campaign the link names, and
+  the find page links only the campaigns the grids serve. In the user view the find page's links, the status grids
+  and the delivery basis page keep the user view.
+
+### PCS: physics identity and outputs (swf-epicprod, swf-monitor)
+
+- pythia6-eic samples carry their release as the generator version, so 1.0.0, 1.2.0 and 1.3.0 are separate
+  identities; a dotted version in a direct PanDA task name is read whole. An edition rebind carries a
+  moving configuration's requestors to its successor, and `rebind-evgen-tag.py` moves a family's editions
+  to the EVGEN tag their source supports and retires the emptied tag (e55, replaced by e112 and e113).
+- Standalone SYNRAD and BEAMGAS EVGEN samples are signal samples of the Background category (6) with
+  physics tags of their own: SYNRAD with its beam-pipe coating as an identity axis, BEAMGAS with the beam,
+  the scattering beam, the mechanism and the machine setting. The EVGEN sweep admits a dataset to a record
+  only for the coating its tag names.
+- A production sample owns every dataset under its prefix in the Rucio match, the output ranking and the
+  campaign reconcile; a trial of the sample, which writes under its trial root, owns none.
+- The campaign plan's Additional details column names each identity axis of a configuration's physics tag
+  that has no column of its own, such as a SYNRAD sample's coating or a beam-gas sample's settings, so two
+  standalone background configurations of one process and beams are told apart. The EVGEN sweep reads a
+  SYNRAD coating in any case; a registered dataset under a SYNRAD release path
+  (`EVGEN/BACKGROUNDS/SYNRAD/<release>/`) takes EIC_SR_Geant4 at that release as its generator, so it can
+  be a task's EVGEN input; and the EVGEN candidates include single-beam samples, so a ring's beam-gas
+  datasets are offered.
+
+### Accounting and task monitoring (swf-monitor, swf-epicprod)
+
+- An Event Service job's used core-hours on Site compute usage (`panda_resource_usage`) and in the daily
+  assessment are its allocation times the harness's measured saved-processing share. PanDA's CPU time
+  covers only the pilot's own process, which put Perlmutter Event Service at 27 of 15,044 core-hours; it
+  reads 81% in the 3 December assessment. The share is kept in the store `es_saved_fraction:v1`, which
+  the hourly compute-efficiency producer fills for every ended Event Service job, trials and canaries
+  included.
+- A task's job-level failure rate counts an Event Service job that finished with no event done as failed.
+- A task page's Event Service lines are counted in the database and served as a cached product, so a large
+  fine-grained task's page loads within the proxy's limit.
+- Job diagnosis reads Condor hold and removal reasons, and an eviction from the captured event log. One
+  batch-log fetch accepts the submit host's compressed logs, which the nightly capture had been refused
+  since 24 November; `batch-log-capture.py --retry-failed` fetches the refused ones again.
+
+### Failure diagnosis (swf-monitor, swf-epicprod, site-canary)
+
+- A segfault finding can be delegated to an epicprod account or a group (SysConfig
+  `segfault_delegate_groups`) with what is asked; the delegate accepts, answers or returns it on the
+  Delegated to me tab, and the reply is kept on the finding. The findings page and the catalog gain a
+  Delegated column and facet. MCP tools `panda_segfault_delegate`, `panda_segfault_delegation_reply` and
+  `panda_segfault_delegations`, and REST under `/api/segfaults/`; delegations and answers reach their
+  subscribers through notice routing.
+- The nightly notice lists bad-input and Hilog signatures no finding reads, with the reading a finding is
+  written from. The segfault inventory reads the short job-metric names, and a job study cuts a multi-job
+  pilot's log to the job's own part.
+- The node guard sets aside a failed job whose peak memory exceeded its own request, as it does glidein
+  loss. `node-guard-set.py` records a person's node decision from a session.
+
+### Platform (swf-monitor, swf-epicprod)
+
+- The storage probe reads Lancaster's door (`xgate.hec.lancs.ac.uk`) with a token.
+- A SysConfig setting's first-read seed no longer posts to epicprod-live.
+- EPICPROD_RETRIES states the memory-retry limits: above a queue's maxrss a raised limit includes the
+  pilots' memory request, or the work is moved.
+
+### PanDA services (distcomp-services)
+
+- The OSG harvester (osgsub01) ends as cancelled a pilot it has killed once the scheduler no longer knows
+  it: the monitor reads the kill order from Harvester's database. The 4 November change read it from the
+  FIFO's stored copy of the worker, which never carries it, so pilots killed after 48 hours of queuing
+  stayed counted against the queue's limits while the sweeper repeated the kill; 431 of them were ended
+  on 4 December. Installed 4 December; upstream as HSF/harvester#327, since the 4 November change merged
+  with #321.
+- The PanDA server leaves a fine-grained Event Service range that a job reports fatal with that job, so a
+  range that fails every time no longer costs its input file an attempt at each job end (task 42271;
+  local patch installed 3 December, its upstream branch prepared). The payload and pilot that report such
+  a range are under canary.
+- The Harvester instances on pandaharvester01 (GREX and JLab) and the Perlmutter launcher carry the pilot
+  runtimes above: the write-protocol upload, the linked-credential bind, and the wait after "No more
+  events".
+
+### Documentation (epic-wfms-docs)
+
+- The WFMS documentation describes Perlmutter Event Service taking registered EVGEN input by either route
+  and its daily ten-minute canary, the delegation of segfault findings, and the Event Service CPU
+  efficiency measure.
+
+### Review fixes (swf-monitor)
+
+- From Copilot's review of the release PRs: an Event Service task page shows its job counts in the Jobs
+  header and draws its harness plots again, both broken since its Event Service lines became a cached
+  product on 29 November; the segfault delegation API records the account a call authenticated as, and
+  refuses a body that is not a JSON object; a job's saved-processing share read from an unsettled record
+  is measured again rather than kept; a refused combined rights update leaves the account unchanged;
+  `submit-evgen-task.py` refuses `--trial` on an Event Service task that PCS did not compose as a trial,
+  which would have run its full production workload.
+
+### Acknowledgments
+
+Contributor work merged during the cycle:
+
+- **Sakib Rahman**: the delivery record's latest-try rule (swf-epicprod #41); the delivered-count page with
+  its file lists and EVGEN input (#40, #43); production-sample output ownership (#35); SYNRAD and BEAMGAS
+  as Background-category signal samples (#39); the pythia6-eic version from its path segment (#33);
+  status grids that leave production samples out by record and prefix and join sibling families (#34,
+  #36, #37); residual reruns of tasks whose outputs carry a path prefix (#30); Find data's links to each
+  configuration's status-grid cell and delivered files (#44); the SYNRAD coating read in any case and
+  single-beam EVGEN candidates (#45, #46); the generator of a SYNRAD release path (#47); the campaign
+  plan's Additional details column (#48).
+- **Anil Panta**: Lancaster's door as a token door (swf-epicprod #32).
+
 ## v47 (2026-11-24)
 
 v47 covers the 25 days since v46 (2026-10-30). Event Service tasks over registered EVGEN input read
