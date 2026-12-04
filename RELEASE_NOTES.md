@@ -2,7 +2,11 @@
 
 ## v48 (2026-12-04)
 
-v48 covers the 10 days since v47 (2026-11-24). Event Service canaries and trials run in the production
+v48 covers the 10 days since v47 (2026-11-24). The production request form and request list are reworked
+with the physics analysis coordinators: complete working-group requests, a list laid out for the
+coordinators with every state a filter, priorities, targets and issues set by the coordinators and
+operations, a convener review that warns without gating, and requests revised or deleted on the form.
+Event Service canaries and trials run in the production
 Event Service shape, and any task over registered EVGEN input qualifies for Event Service at Perlmutter
 and Google. EVGEN jobs copy their own events to local disk before any work. An Event Service job no longer
 starts a close it cannot finish before its deadline, Perlmutter's batch pilot waits for a job's last
@@ -12,10 +16,41 @@ Service job's CPU use is measured from the harness record on Site compute usage 
 assessment. A delivered count in a status grid opens the datasets and files behind it, Find data links
 each configuration to its cell, the delivery record counts a row by its latest try, and the nightly
 delivery rebuild takes 11 minutes in place of an hour. A segfault finding can be delegated to a person or
-a working group, and the production request form and list follow the physics coordinators' feedback:
-requests can be revised and deleted on the form. swf-testbed and swf-common-lib carry no changes of their own. Contributor work is
+a working group. swf-testbed and swf-common-lib carry no changes of their own. Contributor work is
 credited below. These notes cover the coordinated baseline repositories, the relevant `main` work in
 their peer repositories and the PanDA service changes recorded in distcomp-services since the v47 notes.
+
+### Production requests (swf-epicprod, swf-monitor)
+
+- The production request form and the request list are reworked over the cycle with the physics analysis
+  coordinators (Charlotte Van Hulse and colleagues), from their trials of each change and their feedback.
+  The list warns and does not prevent: a missing field, an open issue or a missing convener review is
+  shown on the request and gates nothing.
+- A request naming a working group gives its generator version, input files and configuration repository
+  with tag or commit, and may name several working groups; the background choice offers only overlays
+  made for the request's beams, with the sources each mixes.
+- A request is revised on the request form, filled in from the request, by its submitter, the physics
+  analysis coordinators or operations; saving keeps each changed field's earlier value in the request's
+  revision history. The same people can delete a request that no production task names, after a
+  confirmation.
+- The request list (`/pcs/requests/`, both Request list entries in the menu) is laid out for the physics
+  coordinators. At the top, side by side, Requests chooses old form, new form or all, the choice filled,
+  and Status gives the choice's full state in four rows: production (complete, below target, not
+  started), priority, needs attention (missing information, open issue, possible duplicates) and convener
+  review (awaiting, with review, no working group). A Group row filters by group. Every count is a filter,
+  taken within the other filters in force, so a working group's choice gives that group's. The list opens
+  without completed requests, which a Show completed requests toggle brings back.
+- Each request shows its working groups, what needs attention (a red Missing label naming what a form
+  request lacks, and its issue), priority, events requested, events delivered against the campaign target
+  with a link to the files counted, and the physics of its configuration. A generator version given in a
+  request's generator text is read as given, and the campaign sheet's group codes as their working groups.
+- The physics analysis coordinators and operations set a request's priority, its target events on the
+  campaign plan, and its issue, what needs settling before it goes ahead, shown as a red label until
+  cleared; approving and undoing a campaign-plan AI proposal, which sets a target and a priority, take
+  the same role.
+- A convener role, granted on the User admin page, records an informational review of its groups' form
+  requests. A working group's form request without a convener's approval carries an amber warning in the
+  list; a request naming several working groups needs one approval, from a convener of any of them.
 
 ### Event Service canaries, trials and eligibility (swf-epicprod, swf-monitor, site-canary)
 
@@ -102,7 +137,7 @@ their peer repositories and the PanDA service changes recorded in distcomp-servi
   the find page links only the campaigns the grids serve. In the user view the find page's links, the status grids
   and the delivery basis page keep the user view.
 
-### PCS: physics identity, outputs and requests (swf-epicprod, swf-monitor)
+### PCS: physics identity and outputs (swf-epicprod, swf-monitor)
 
 - pythia6-eic samples carry their release as the generator version, so 1.0.0, 1.2.0 and 1.3.0 are separate
   identities; a dotted version in a direct PanDA task name is read whole. An edition rebind carries a
@@ -114,28 +149,6 @@ their peer repositories and the PanDA service changes recorded in distcomp-servi
   only for the coating its tag names.
 - A production sample owns every dataset under its prefix in the Rucio match, the output ranking and the
   campaign reconcile; a trial of the sample, which writes under its trial root, owns none.
-- A production request naming a PWG gives its generator version, input files and configuration repository
-  with tag or commit, and may name several PWGs; the background choice offers only overlays made for the
-  request's beams, with the sources each mixes. The request list (`/pcs/requests/`) is laid out for the
-  physics coordinators. At the top, side by side, Requests chooses old form, new form or all, the choice
-  filled, and Status gives the choice's full state in four rows: production (complete, below target, not
-  started), priority, needs attention (missing information, open issue, possible duplicates) and convener
-  review (awaiting, with review, no PWG). A Group row filters by group. Every count is
-  a filter, taken within the other filters in force, so a working group's choice gives that group's. Each
-  request shows its working groups, what needs attention (a red Missing label naming what a form request
-  lacks, and its issue), priority, events requested, events delivered against the campaign target with a
-  link to the files counted, and the physics of its configuration. The campaign sheet's group codes are
-  read as their working groups. The physics analysis coordinators and operations set priority and a
-  request's issue, what needs settling before it goes ahead, shown as a red label until cleared. Neither
-  the issue nor a review gates anything. A convener role, granted on the User admin page, records an
-  informational review of its groups' requests made on the form; a working group's form request without a
-  convener's approval carries an amber warning in the list, which prevents nothing.
-- A request is revised on the request form, filled in from the request, by its submitter, the physics
-  analysis coordinators or operations; saving keeps each changed field's earlier value in the request's
-  revision history. The same people can delete a request that no production task names, after a
-  confirmation. The request list opens without completed requests, which a Show completed requests toggle
-  brings back, and reads a generator version given in a request's generator text. A request naming several
-  working groups needs one convener's approval, from any of them.
 - The campaign plan's Additional details column names each identity axis of a configuration's physics tag
   that has no column of its own, such as a SYNRAD sample's coating or a beam-gas sample's settings, so two
   standalone background configurations of one process and beams are told apart. The EVGEN sweep reads a
@@ -143,9 +156,6 @@ their peer repositories and the PanDA service changes recorded in distcomp-servi
   (`EVGEN/BACKGROUNDS/SYNRAD/<release>/`) takes EIC_SR_Geant4 at that release as its generator, so it can
   be a task's EVGEN input; and the EVGEN candidates include single-beam samples, so a ring's beam-gas
   datasets are offered.
-- Target events on the campaign plan are set only by the physics analysis coordinators and operations, as
-  priorities are; so are approving and undoing a campaign-plan AI proposal, which set both. Both Request list entries in the menu open the request
-  list.
 
 ### Accounting and task monitoring (swf-monitor, swf-epicprod)
 
