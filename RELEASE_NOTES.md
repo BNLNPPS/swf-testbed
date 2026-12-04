@@ -215,6 +215,16 @@ their peer repositories and the PanDA service changes recorded in distcomp-servi
   and its daily ten-minute canary, the delegation of segfault findings, and the Event Service CPU
   efficiency measure.
 
+### Review fixes (swf-monitor)
+
+- From Copilot's review of the release PRs: an Event Service task page shows its job counts in the Jobs
+  header and draws its harness plots again, both broken since its Event Service lines became a cached
+  product on 29 November; the segfault delegation API records the account a call authenticated as, and
+  refuses a body that is not a JSON object; a job's saved-processing share read from an unsettled record
+  is measured again rather than kept; a refused combined rights update leaves the account unchanged;
+  `submit-evgen-task.py` refuses `--trial` on an Event Service task that PCS did not compose as a trial,
+  which would have run its full production workload.
+
 ### Acknowledgments
 
 Contributor work merged during the cycle:
