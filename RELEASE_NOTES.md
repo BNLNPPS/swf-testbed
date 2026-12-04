@@ -1,15 +1,18 @@
 # Release Notes
 
-## v48 (2026-12-03)
+## v48 (2026-12-04)
 
-v48 covers the 9 days since v47 (2026-11-24). Event Service canaries and trials run in the production
+v48 covers the 10 days since v47 (2026-11-24). Event Service canaries and trials run in the production
 Event Service shape, and any task over registered EVGEN input qualifies for Event Service at Perlmutter
-and Google. EVGEN jobs copy their own events to local disk before any work. An Event Service job's CPU use
-is measured from the harness record on Site compute usage and in the daily assessment. A delivered count
-in a status grid opens the datasets and files behind it, the delivery record counts a row by its latest
-try, and the nightly delivery rebuild takes 11 minutes in place of an hour. A segfault finding can be
-delegated to a person or a working group, and the production request form and list follow the physics
-coordinators' feedback. swf-testbed and swf-common-lib carry no changes of their own. Contributor work is
+and Google. EVGEN jobs copy their own events to local disk before any work. An Event Service job no longer
+starts a close it cannot finish before its deadline, Perlmutter's batch pilot waits for a job's last
+closes, and the events already registered twice in eight Event Service datasets are removed. An Event
+Service job's CPU use is measured from the harness record on Site compute usage and in the daily
+assessment. A delivered count in a status grid opens the datasets and files behind it, Find data links
+each configuration to its cell, the delivery record counts a row by its latest try, and the nightly
+delivery rebuild takes 11 minutes in place of an hour. A segfault finding can be delegated to a person or
+a working group, and the production request form and list follow the physics coordinators' feedback:
+requests can be revised and deleted on the form. swf-testbed and swf-common-lib carry no changes of their own. Contributor work is
 credited below. These notes cover the coordinated baseline repositories and the relevant `main` work in
 their peer repositories since the v47 notes.
 
@@ -34,6 +37,28 @@ their peer repositories since the v47 notes.
   event counts to its input files by name. The NERSC input check lists the staging directory once instead
   of calling the API per file, which had held the pressure front's cycles past their limit on 29 November.
 
+### Event Service duplicates (swf-epicprod)
+
+- An Event Service job no longer starts a close it cannot finish before its deadline: a close needs the
+  time of the job's slowest close that stood, a quarter more and a minute, and the units still waiting go
+  back to PanDA unreported for a later job (payload 0.25.44; on by default in 0.25.45 for Event Service
+  tasks submitted from 3 December, 16:11 ET; `EPICPROD_SWITCH_ES_CLOSE_BUDGET=0` turns it off). A close the
+  pilot stopped while it registered had left its events registered and their ranges returned, so a later
+  job registered them again (28,600 events in task 42271).
+- Perlmutter's batch pilot keeps its range exchange open after "No more events" while the payload runs,
+  within the harness's deadline, in place of 30 minutes (Perlmutter jobs from 3 December, 14:46 ET). A
+  job's last closes, still reconstructing and merging past that, had registered without being reported
+  (104,270 of task 42271's 132,870 duplicated events).
+- `es-duplicate-check.py` reports, from each job's harness record, PanDA's credit and the output dataset
+  at JLab Rucio, the events registered more than once, the jobs that share them and each copy's status.
+  `es-dedup.py plan-task` makes the cleanup decision for a task over several input files, PanDA's credit
+  choosing the copy that stands; `detach` removes whole duplicates with the production account's
+  PanDA-issued token; `fetch` and `home` rewrite a partly duplicated file at its own storage through token
+  doors, BNL-XRD's included, and register the copy in place before the original is detached;
+  `es-dedup-rewrite.sh` runs a decision's rewrites only when its dry run matches the decision. Task 42271's
+  132,870 duplicated events (34 files detached, one rewritten) and 121,789 in seven older Event Service
+  datasets are removed.
+
 ### EVGEN input and the pilot (swf-epicprod, site-canary)
 
 - An EVGEN job copies its own events from the JLab door into a HepMC3 file on the job's disk before any
@@ -46,6 +71,12 @@ their peer repositories since the v47 notes.
 - The direct pilot uploads every file by the storage's best protocol with a write priority above zero, so
   a pilot-uploaded output (prun `-o`) on GREX or JLab registers in PanDA. site-canary's
   `spec-output.json` probe exercises the pilot's upload and its registration.
+- In a nested launch the direct pilot also binds the directory a linked credential resolves to, so at JLab,
+  where the proxy is a link to the batch job's copy, a job in an image other than the pilot's own finds the
+  pilot's proxy. Every job of task 42319 (26.07.4 on a 26.07.3 pilot) had failed registration with exit
+  78; tasks 42321 and 42322 verify the fix. `harvester-kill-workers-before.py` kills a queue's Harvester
+  workers submitted before a given time through Harvester's own kill, so a superseded template's pilots go
+  and the live template's stay.
 
 ### Delivery record and status grids (swf-epicprod)
 
@@ -64,6 +95,11 @@ their peer repositories since the v47 notes.
   delivered by two attempts counts once.
 - Status grids leave production samples out by their record rather than a name rule, leave out paths under
   a production sample's prefix, and join sibling families under one generator version into one grid.
+- On the Find data page each produced dataset's row and each configuration Jev ranks link the
+  configuration's status-grid cell, outlined (`pc=` on the grids page), and, where events are delivered,
+  the delivery basis with its root:// list. A cell is outlined only on the campaign the link names, and
+  the find page links only the campaigns the grids serve. In the user view the find page's links, the status grids
+  and the delivery basis page keep the user view.
 
 ### PCS: physics identity, outputs and requests (swf-epicprod, swf-monitor)
 
@@ -93,6 +129,19 @@ their peer repositories since the v47 notes.
   the issue nor a review gates anything. A convener role, granted on the User admin page, records an
   informational review of its groups' requests made on the form; a working group's form request without a
   convener's approval carries an amber warning in the list, which prevents nothing.
+- A request is revised on the request form, filled in from the request, by its submitter, the physics
+  analysis coordinators or operations; saving keeps each changed field's earlier value in the request's
+  revision history. The same people can delete a request that no production task names, after a
+  confirmation. The request list opens without completed requests, which a Show completed requests toggle
+  brings back, and reads a generator version given in a request's generator text. A request naming several
+  working groups needs one convener's approval, from any of them.
+- The campaign plan's Additional details column names each identity axis of a configuration's physics tag
+  that has no column of its own, such as a SYNRAD sample's coating or a beam-gas sample's settings, so two
+  standalone background configurations of one process and beams are told apart. The EVGEN sweep reads a
+  SYNRAD coating in any case; a registered dataset under a SYNRAD release path
+  (`EVGEN/BACKGROUNDS/SYNRAD/<release>/`) takes EIC_SR_Geant4 at that release as its generator, so it can
+  be a task's EVGEN input; and the EVGEN candidates include single-beam samples, so a ring's beam-gas
+  datasets are offered.
 - Target events on the campaign plan are set only by the physics analysis coordinators and operations, as
   priorities are; so are approving and undoing a campaign-plan AI proposal, which set both. Both Request list entries in the menu open the request
   list.
@@ -147,7 +196,10 @@ Contributor work merged during the cycle:
   its file lists and EVGEN input (#40, #43); production-sample output ownership (#35); SYNRAD and BEAMGAS
   as Background-category signal samples (#39); the pythia6-eic version from its path segment (#33);
   status grids that leave production samples out by record and prefix and join sibling families (#34,
-  #36, #37); residual reruns of tasks whose outputs carry a path prefix (#30).
+  #36, #37); residual reruns of tasks whose outputs carry a path prefix (#30); Find data's links to each
+  configuration's status-grid cell and delivered files (#44); the SYNRAD coating read in any case and
+  single-beam EVGEN candidates (#45, #46); the generator of a SYNRAD release path (#47); the campaign
+  plan's Additional details column (#48).
 - **Anil Panta**: Lancaster's door as a token door (swf-epicprod #32).
 
 ## v47 (2026-11-24)
