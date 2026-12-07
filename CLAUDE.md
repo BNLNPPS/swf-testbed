@@ -156,5 +156,9 @@ testbed status-local            # services and agents
   context.
 - Adding or changing an MCP tool also updates the hardcoded list in
   `swf_list_available_tools()` (mcp.py), the server instructions
-  (settings.py) and swf-monitor docs/MCP.md.
+  (settings.py) and swf-monitor docs/MCP.md. The tool is also given to
+  ec2dev and every other client outside BNL: the relay on ec2dev serves
+  every registered tool, so after the monitor is deployed confirm that
+  `tools/list` at `https://epic-devcloud.org/prod/mcp/` names it (swf-monitor
+  docs/MCP.md, Adding New Tools).
 - First push of a branch: `git push -u origin <branch>`.
