@@ -40,10 +40,10 @@ The box was provisioned with a tiny root volume, so `/`, `/opt`, and `/home` (an
 
 - SWF core: `swf-testbed`, `swf-monitor`, `swf-common-lib`. SWF production: `swf-epicprod` (created 2026-07-10; production domain of the swf platform, direct-to-main while solo, NOT in the coordinated baseline branch set; see its docs/ARCHITECTURE_MAP.md). Agents: `swf-data-agent`, `swf-processing-agent`, `swf-fastmon-agent`, `swf-daqsim-agent`. Also `swf-remote` as a read-only reference (it is deployed on ec2dev, not here).
 - PanDA stack (read-only refs): `panda-server`, `panda-client`, `pilot2`, `harvester`, `iDDS`. Also `panda-bigmon-core`, `panda-docs`.
-- **Nightly repo refresh (comprehensive)**: `/data/wenauseic/github/nightly-pull.sh` (04:00 cron, logs to `nightly-pull.log`) refreshes **every** git repo under `/data/wenauseic/github` — dynamic enumeration, so new clones are covered automatically. Versioned at `tjrepo/computers/swf-testbed/nightly-pull.sh` since 2026-08-01; the cron path is a symlink to it. Policy: modified `package-lock.json` → discard (npm-install churn, never work); other dirty tree → skip with warning (never stash/clobber); unpushed local commits → leave alone; diverged from a rebased/force-pushed upstream → hard-reset to upstream only when every local commit is patch-equivalent upstream (provably lossless), as happened to `job_submission_condor` 2026-07-12. `--dry-run` to preview.
+- **Nightly repo refresh (comprehensive)**: `/data/wenauseic/github/nightly-pull.sh` (02:00 cron, logs to `nightly-pull.log`) refreshes **every** git repo under `/data/wenauseic/github` — dynamic enumeration, so new clones are covered automatically. Versioned at `tjconfig/computers/swf-testbed/nightly-pull.sh`; the cron path is a symlink to it. Policy: modified `package-lock.json` → discard (npm-install churn, never work); other dirty tree → skip with warning (never stash/clobber); unpushed local commits → leave alone; diverged from a rebased/force-pushed upstream → hard-reset to upstream only when every local commit is patch-equivalent upstream (provably lossless), as happened to `job_submission_condor` 2026-07-12. `--dry-run` to preview.
 - ePIC stack (read-only/build refs): `epic`, `epic-prod`, `EICrecon`, `eic-shell`, `afterburner`, `containers`, `eic.github.io`, `simulation_campaign_datasets`, `simulation_campaign_hepmc3`, `tutorial-file-access`, `job_submission_condor`.
 - MCP servers cloned for use: `bamboo-mcp`, `github-mcp-server`, `lxr-mcp-server`, `rucio-eic-mcp-server`, `uproot-mcp-server`, `xrootd-mcp-server`, `zenodo-mcp-server`.
-- Personal: `tjrepo` (Claude config + hooks symlinked from `tjrepo/computers/common/` into `~/.claude/`).
+- Personal: `tjconfig` (Claude and Codex configuration, hooks and skills, linked into `~/.claude/` and `~/.codex/`), `tjai` (the TJAI client and the `tj_agent` user service), `tjlinks`, `teamcomms-ai`. tjrepo is not cloned on this host (removed 2026-12-09).
 
 ## tjai local state
 
@@ -70,9 +70,10 @@ No dedicated drop-off directory on this host. Handoffs from other machines arriv
 
 ## Claude Code config
 
-- `~/.claude/settings.json` → `tjrepo/computers/common/claude-settings.json` (symlink).
-- `~/.claude/statusline.sh` → `tjrepo/computers/common/claude-statusline.sh` (symlink).
-- `~/.claude/hooks` → `tjrepo/computers/common/claude-hooks` (symlink). SessionStart hook `load.py` passes `location_name=swf-testbed` to `get_ai_guidance`, which appends this entry.
+- `~/.claude/settings.json` → `~/.claude/settings-swf-testbed.json` (symlink), the host's copy of the tech-realm settings kept by `tjconfig/computers/swf-testbed/install.py`.
+- `~/.claude/statusline.sh` → `tjconfig/computers/common/claude-statusline.sh` (symlink).
+- `~/.claude/skills` is a local directory of per-skill links into `tjconfig/computers/common/claude-skills/`, made by `tjconfig/computers/common/link-claude-skills.py`; the Second Life and Mac desktop skills are not linked here.
+- `~/.claude/hooks` → `tjconfig/computers/common/claude-hooks` (symlink). SessionStart hook `load.py` passes `location_name=swf-testbed` to `get_ai_guidance`, which appends this entry.
 
 ## Reaching the PanDA server (pandaserver01)
 
