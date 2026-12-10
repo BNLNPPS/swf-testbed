@@ -206,7 +206,7 @@ directory=%(ENV_SWF_HOME)s/swf-testbed
 environment=SWF_TESTBED_CONFIG="%(ENV_SWF_TESTBED_CONFIG)s"
 autostart=false
 autorestart=true
-stopwaitsecs=10
+stopwaitsecs=120
 stopsignal=QUIT
 stdout_logfile=%(here)s/logs/%(program_name)s.log
 stderr_logfile=%(here)s/logs/%(program_name)s.log
@@ -217,7 +217,7 @@ directory=%(ENV_SWF_HOME)s/swf-testbed
 environment=SWF_TESTBED_CONFIG="%(ENV_SWF_TESTBED_CONFIG)s"
 autostart=false
 autorestart=true
-stopwaitsecs=10
+stopwaitsecs=120
 stopsignal=QUIT
 stdout_logfile=%(here)s/logs/%(program_name)s.log
 stderr_logfile=%(here)s/logs/%(program_name)s.log

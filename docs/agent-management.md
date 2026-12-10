@@ -61,7 +61,12 @@ testbed stop-agents             # Stop all workflow agents
 This command:
 1. Connects to supervisord using `agents.supervisord.conf`
 2. Issues `supervisorctl stop all`
-3. All agent processes are terminated
+3. Each agent stops itself on the QUIT signal: it drains work in flight for
+   up to 60 s (`SWF_AGENT_DRAIN_LIMIT_S`), ends what remains, and reports
+   EXITED to the monitor. An idle agent exits within a second. supervisord
+   kills an agent only if it is still running after 120 s (`stopwaitsecs`),
+   above the agent's own hard-exit limit of about 105 s, so the kill does
+   not cut the drain short and lose the EXITED report.
 
 **Important:** `testbed stop-agents` uses `agents.supervisord.conf` (for workflow agents), not `supervisord.conf` (which manages web services).
 
