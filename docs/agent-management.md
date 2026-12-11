@@ -68,6 +68,14 @@ This command:
    above the agent's own hard-exit limit of about 105 s, so the kill does
    not cut the drain short and lose the EXITED report.
 
+An agent that ends without reporting EXITED (killed, crashed) is marked
+EXITED by the monitor: as soon as its process is gone, when it ran on the
+monitor's host, and otherwise once its heartbeat is three minutes old. The
+check runs on every agent heartbeat and on the MCP agent reads
+(`swf_list_agents`, `swf_get_agent`, `swf_get_testbed_status`,
+`swf_get_system_state`), so an AI checking right after a stop sees the
+agents that are gone.
+
 **Important:** `testbed stop-agents` uses `agents.supervisord.conf` (for workflow agents), not `supervisord.conf` (which manages web services).
 
 ## MCP Control Path
