@@ -1,5 +1,63 @@
 # Release Notes
 
+## v49 (2026-12-17)
+
+v49 covers the 13 days since v48 (2026-12-04): the next campaign, 26.12, assembled on the campaign plan and
+instanced from it; storage-token refusals caught at job start and held as CILogon holds; Event Service fixes
+at Perlmutter and Google; trials of any size. The first 26.12.0 task entered production at JLab on
+17 December. 19 What's new items were added in the period.
+
+### Campaign 26.12 (swf-epicprod, swf-monitor)
+
+- 26.09 is renamed 26.12, with its plan proposals and a campaign narrative.
+- Conveners recommend keep, defer or retire per row; the PAC accepts agreed rows in bulk, with a preview and
+  a one-step undo.
+- Instancing follows the applied plan rows and mints editions in the campaign's first release (26.12.0), with
+  stage tags and configurations taken from each configuration's last successful edition.
+- The plan shows completion by edition and every row's identity, links the status grids, and names the
+  login's roles.
+
+### Requests and trials (swf-epicprod, swf-monitor, swf-remote)
+
+- One convener status: any convener may review any working group's request. Reviews carry the reviewer's
+  name, and every signed-in account carries a name.
+- The request form records that the simulation was requested before or passed test production.
+- A trial of any size runs as a task of jobs; the Trial dialog sets its event count and site.
+
+### Storage tokens (swf-epicprod, site-canary)
+
+- A job checks for its storage token before any work (exit 90; 91 at upload; payload 0.25.47). Pauses caused
+  by token refusals are CILogon holds, released when a watch over every token door finds CILogon issuing
+  again.
+
+### Event Service (swf-epicprod)
+
+- A range that fails every time is reported fatal and not dispatched again (payload 0.25.46).
+- Perlmutter's pilot works in node memory and makes its job log on the node; a log had taken 31 minutes on
+  /pscratch.
+- The batch pilot no longer stops after its first job (PanDAWMS/pilot3#236), at Perlmutter and Google.
+
+### Sites and platform
+
+- A canary probe that no pilot starts within 12 hours fails its queue (site-canary).
+- OSG production runs the epic5 pilot build, and its pilots serve the 26.12.0 image.
+- The MCP relay serves every registered tool (swf-remote).
+- The stash drain raises an alarm for each entry it gives up; the nightly file inventory reads only new
+  files.
+- A stopped agent reports EXITED reliably (swf-monitor, swf-testbed, swf-common-lib).
+- swfDialog is the house in-page dialog.
+
+### PanDA services (distcomp-services)
+
+- HSF/harvester#327 merged; HTCondor on osgsub01 is the 25.0.17 security release; the PanDA server's
+  token-authentication configuration is updated.
+
+### Acknowledgments
+
+- **Sakib Rahman**: convener recommendations, bulk decisions and plan and grid improvements (swf-epicprod
+  #52, #54 to #68); instancing from the plan (#69, #70); the signing-in slides.
+- **Xin Zhao**: osgsub01 and PanDA server configuration (distcomp-services).
+
 ## v48 (2026-12-04)
 
 v48 covers the 10 days since v47 (2026-11-24). The production request form and request list are reworked
