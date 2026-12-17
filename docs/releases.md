@@ -85,7 +85,8 @@ a commit-by-commit diary.
    `RELEASE_NOTES.md` in `swf-testbed`. Follow the structure and level of prior
    entries: a release summary, sections organized by capability or repository,
    and acknowledgments. State important compatibility or user-impact facts
-   explicitly.
+   explicitly. The summary gives the number of What's new items added in
+   the period (swf-monitor `docs/WHATS_NEW.md`).
 7. **Validate the release diff.** Ensure the notes cover every material change
    and exclude future-cycle work. Run checks appropriate to the code changed;
    documentation-only repositories do not require invented test work.
