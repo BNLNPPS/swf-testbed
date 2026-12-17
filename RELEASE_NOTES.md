@@ -46,6 +46,9 @@ at Perlmutter and Google; trials of any size. The first 26.12.0 task entered pro
   files.
 - A stopped agent reports EXITED reliably (swf-monitor, swf-testbed, swf-common-lib).
 - swfDialog is the house in-page dialog.
+- Review revisions (swf-monitor): the stash give-up alarm keeps its events when the drain's record cannot
+  be read, and counts an entry retried by hand without an answer; an agent restarted into its row is not
+  marked EXITED; swfDialog names the dialog and its fields for screen readers.
 
 ### PanDA services (distcomp-services)
 
