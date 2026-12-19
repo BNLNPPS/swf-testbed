@@ -6,7 +6,7 @@ Complete setup instructions for the SWF Testbed.
 
 Before starting, ensure you have:
 
-- **Python 3.9+** with pip
+- **Python 3.11+** with pip
 - **Docker Desktop** (for infrastructure services)
 - **Git** for repository management
 - **Administrative access** (for some package installations)
@@ -171,6 +171,9 @@ cd ../swf-testbed
 uv sync
 source .venv/bin/activate
 ```
+
+This installs `snakemake` (a regular dependency, used by
+`agents/snakemake_agent.py`) along with everything else.
 
 ### Using `pip`
 

@@ -2,7 +2,7 @@
 name = "swf-testbed"
 version = "0.1.0"
 description = "A meta-package to install and manage the ePIC Streaming Workflow Testbed."
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 dependencies = [
     # Dependencies from private GitHub Packages index
     "swf-common-lib",
@@ -16,6 +16,10 @@ dependencies = [
     # "swf-mcp-agent",
     # Agent dependencies
     "panda-client",
+    # Workflow execution (agents/snakemake_agent.py imports snakemake.api
+    # at module load time). snakemake >=8 requires Python >=3.11, which is
+    # why this package's floor is >=3.11 too.
+    "snakemake>=8",
     # CLI tool dependencies
     "typer",
     "supervisor",
