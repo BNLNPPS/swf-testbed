@@ -4,6 +4,7 @@ messages and runs a Snakemake workflow, forwarding every message field as a
 Snakemake config value.
 """
 
+import os
 import traceback
 from pathlib import Path
 from datetime import datetime
@@ -103,9 +104,14 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description="Snakemake Agent")
-    parser.add_argument("--snakefile", required=True)
-    parser.add_argument("--workdir", default=None)
-    parser.add_argument("--cores", type=int, default=1)
+    parser.add_argument("-v", "--verbose", action="store_true", help="Verbose mode")
+    parser.add_argument("--snakefile", default=os.environ.get(
+        "SWF_SNAKEMAKE_SNAKEFILE",
+        os.path.join(os.path.dirname(__file__), "snakemake_workflows", "example_Snakefile"),
+    ))
+    parser.add_argument("--workdir", default=os.environ.get("SWF_SNAKEMAKE_WORKDIR"))
+    parser.add_argument("--cores", type=int,
+                        default=int(os.environ.get("SWF_SNAKEMAKE_CORES", "1")))
     parser.add_argument("--debug", action="store_true")
     parser.add_argument("--testbed-config", default=None)
     args = parser.parse_args()
@@ -114,6 +120,6 @@ if __name__ == "__main__":
         snakefile=args.snakefile,
         workdir=args.workdir,
         cores=args.cores,
-        debug=args.debug,
+        debug=args.verbose or args.debug,
         config_path=args.testbed_config,
     ).run()

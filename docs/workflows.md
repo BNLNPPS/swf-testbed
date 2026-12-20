@@ -488,7 +488,7 @@ testbed run fast_processing
 Agents are managed via a separate supervisord config (`agents.supervisord.conf`):
 - Uses separate socket: `/tmp/swf-agents-supervisor.sock`
 - `autostart=false` - agents start on demand via `testbed run`
-- Programs: workflow-runner, example-data-agent, example-processing-agent, example-fastmon-agent, fast-processing-agent
+- Programs: workflow-runner, example-data-agent, example-processing-agent, example-fastmon-agent, fast-processing-agent, stf-data-agent, stf-processing-agent, snakemake-agent
 
 **4. Status Reporting**
 
