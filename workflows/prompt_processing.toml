@@ -19,6 +19,10 @@ script = "agents/data_agent.py"
 enabled = true
 script = "agents/prompt_processing_agent.py"
 
+[agents.snakemake]
+enabled = false
+script = "agents/snakemake_agent.py"
+
 # =============================================================================
 # Prompt Processing Parameters (used by prompt_processing.py)
 # =============================================================================

@@ -48,6 +48,7 @@ AGENT_PROGRAM_MAP = {
     'fast_processing': 'fast-processing-agent',
     'stf-data': 'stf-data-agent',
     'stf-processing': 'stf-processing-agent',
+    'snakemake': 'snakemake-agent',
 }
 
 

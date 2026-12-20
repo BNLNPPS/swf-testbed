@@ -212,3 +212,7 @@ ehthumbs.db
 Thumbs.db
 # Rendered SVG->PNG diagram artifacts (curated images live in docs/images/ and images/)
 docs/*.png
+
+# Snakemake example workflow outputs (agents/snakemake_workflows)
+agents/snakemake_workflows/results/
+agents/snakemake_workflows/.snakemake/
