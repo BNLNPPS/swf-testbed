@@ -12,11 +12,12 @@ coordination to maintain system stability and integration.
 
 #### Repository Structure
 
-The testbed is composed of three core repositories that must be kept as siblings:
+The four coordinated repositories share a parent directory:
 
 - **swf-testbed**: Core testbed infrastructure, CLI, and orchestration
 - **swf-monitor**: the platform's common monitor, web, and database services (Django)
 - **swf-common-lib**: Shared utilities and common code
+- **swf-analysis**: Distributed analysis and adaptive workflows
 
 Additional repositories will be added as the testbed expands with new agents,
 services, and functionality.
@@ -36,11 +37,13 @@ changes that span multiple repositories:
 cd swf-testbed && git checkout -b infra/baseline-v1
 cd ../swf-monitor && git checkout -b infra/baseline-v1
 cd ../swf-common-lib && git checkout -b infra/baseline-v1
+cd ../swf-analysis && git checkout -b infra/baseline-v1
 
 # CRITICAL: Push branches to origin immediately to make them available remotely
 cd swf-testbed && git push origin infra/baseline-v1
 cd ../swf-monitor && git push origin infra/baseline-v1
 cd ../swf-common-lib && git push origin infra/baseline-v1
+cd ../swf-analysis && git push origin infra/baseline-v1
 
 # Work freely across repositories
 # Commit frequently with descriptive messages

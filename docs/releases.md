@@ -30,9 +30,10 @@ The coordinated baseline repositories are:
 - `swf-testbed`
 - `swf-monitor`
 - `swf-common-lib`
+- `swf-analysis`
 
 Development for a release uses the same `infra/baseline-vNN` branch name in
-all three repositories. A repository may have no changes in a particular
+all four repositories. A repository may have no changes in a particular
 release, and its baseline PR may already have merged while work continues in
 another repository.
 
@@ -46,7 +47,7 @@ notes.
 
 A release includes:
 
-- all intended changes since the previous baseline in the three coordinated
+- all intended changes since the previous baseline in the four coordinated
   repositories, including changes already merged to `main` during the cycle;
 - relevant changes made during the cycle in peer repositories that ride
   `main`;
@@ -65,13 +66,15 @@ a commit-by-commit diary.
 1. **Set the boundary.** Identify the previous released baseline and the
    current `infra/baseline-vNN` branches. Use the previous release merge as the
    time boundary for repositories that ride `main`.
-2. **Update every checkout.** Fetch or pull the three coordinated repositories
+2. **Update every checkout.** Fetch or pull the four coordinated repositories
    and every peer repository that changed during the cycle. Inspect dirty
    worktrees first and preserve unrelated local changes.
 3. **Inventory the whole cycle.** Compare the current baseline with the
    previous baseline, not only with today's `main`. A `main...HEAD` diff can
    omit baseline work already merged earlier in the cycle. For peer
-   repositories, inspect `main` changes since the release boundary.
+   repositories, inspect `main` changes since the release boundary. For a
+   repository entering its first release, inventory the full baseline.
+   Exclude work that runs only on the development monitor until promoted.
 4. **Reconcile integration state.** Check which vNN PRs have already merged,
    which branches contain follow-up commits, and which repositories have no
    delta. Fold the latest `main` into each active baseline branch before its
@@ -98,6 +101,6 @@ a commit-by-commit diary.
    and the release is complete only when all intended repository changes and
    the canonical release notes are on `main`.
 
-After the release, update the three coordinated checkouts from `main` and
+After the release, update the four coordinated checkouts from `main` and
 create the next matching `infra/baseline-vNN` branches when the next baseline
 cycle begins.
