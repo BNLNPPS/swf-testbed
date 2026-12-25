@@ -17,6 +17,14 @@ Artemis has two routing types:
 | **anycast** | Load-balanced (one consumer gets each message) | Work queues, worker pools |
 | **multicast** | Fanout (all consumers get every message) | Broadcast topics, monitoring |
 
+The `/queue/` or `/topic/` prefix is part of the address name and does not set
+the routing. An address that `broker.xml` does not define is created on first
+use, multicast unless the client asks for anycast with the STOMP headers
+`destination-type: ANYCAST` on the send and `subscription-type: ANYCAST` on the
+subscribe. A message sent to a multicast address with no connected reader is
+dropped. The control queues of the production agents take these headers from
+`swf_common_lib.queue_routing`.
+
 ## Clean Modification Procedure
 
 ### 1. Backup Current Config
@@ -102,6 +110,7 @@ python report_system_status.py
 | Address | Routing | Purpose |
 |---------|---------|---------|
 | `epicqueue` | anycast | General work queue |
+| `/queue/epicprod.ops`, `/queue/canary.ops` | anycast, by the clients' headers | Requests to the prod-ops and canary agents, kept while an agent restarts |
 | `epictopic` | multicast | Workflow broadcast (run_imminent, stf_gen, etc.) |
 | `/queue/panda.transformer.slices` | anycast | TF slice work queue (workers compete) |
 | `/topic/panda.transformer.slices.monitor` | multicast | Monitor receives copy of all slices |
