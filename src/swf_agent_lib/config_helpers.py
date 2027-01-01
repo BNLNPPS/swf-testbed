@@ -2,6 +2,13 @@ import os
 import tomllib
 
 
+def _as_bool(value):
+    """Interpret configuration and message values using the same boolean rules."""
+    if isinstance(value, str):
+        return value.strip().lower() in {"1", "true", "yes", "on"}
+    return bool(value)
+
+
 def load_prompt_processing_section(config_path, logger=None):
     """Load the [prompt_processing] section from a toml file.
 
@@ -52,11 +59,7 @@ class PromptProcessingConfigMixin:
     def _config_bool(self, config, key, env_var, default):
         """Read a boolean setting from config, with an environment override."""
         value = os.getenv(env_var, config.get(key, default))
-        if isinstance(value, bool):
-            return value
-        if isinstance(value, str):
-            return value.strip().lower() in {"1", "true", "yes", "on"}
-        return bool(value)
+        return _as_bool(value)
 
     def _config_int(self, config, key, env_var, default):
         """Read an integer setting from config, with an environment override."""
@@ -70,6 +73,23 @@ class PromptProcessingConfigMixin:
             )
             return default
 
+    def _panda_polling_settings(self, prompt_config):
+        """Resolve polling options before initializing the runtime scheduler."""
+        return {
+            "interval_seconds": self._config_int(
+                prompt_config,
+                "panda_poll_interval_seconds",
+                "SWF_PANDA_POLL_INTERVAL",
+                30,
+            ),
+            "timeout_seconds": self._config_int(
+                prompt_config,
+                "panda_poll_timeout_seconds",
+                "SWF_PANDA_POLL_TIMEOUT",
+                0,
+            ),
+        }
+
     def _config_list(self, config, key, env_var, default):
         """Read a comma-separated list setting from config, with an environment override."""
         value = os.getenv(env_var, config.get(key, default))
@@ -80,12 +100,7 @@ class PromptProcessingConfigMixin:
         return list(default)
 
     def _message_bool(self, message_data, key, default):
-        value = message_data.get(key, default)
-        if isinstance(value, bool):
-            return value
-        if isinstance(value, str):
-            return value.strip().lower() in {"1", "true", "yes", "on"}
-        return bool(value)
+        return _as_bool(message_data.get(key, default))
 
 
 class DecisionDatasetNamingMixin:
